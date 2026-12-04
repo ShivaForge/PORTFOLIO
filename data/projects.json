@@ -20,9 +20,29 @@
           "label": "Wide composition"
         },
         {
-          "src": "assets/projects/mocha-wood/render-04.png",
-          "alt": "Mocha Wood perfume — clean product composition",
-          "label": "Clean composition"
+          "src": "assets/projects/mocha-wood/render-03.png",
+          "alt": "Mocha Wood perfume — render 03",
+          "label": "Render 03"
+        },
+        {
+          "src": "assets/projects/mocha-wood/render-05.png",
+          "alt": "Mocha Wood perfume — render 05",
+          "label": "Render 05"
+        },
+        {
+          "src": "assets/projects/mocha-wood/0044.png",
+          "alt": "Mocha Wood image 0044",
+          "label": "Image 0044"
+        },
+        {
+          "src": "assets/projects/mocha-wood/0067.png",
+          "alt": "Mocha Wood image 0067",
+          "label": "Image 0067"
+        },
+        {
+          "src": "assets/projects/mocha-wood/0095.png",
+          "alt": "Mocha Wood image 0095",
+          "label": "Image 0095"
         }
       ]
     },
@@ -32,7 +52,6 @@
       "category": "Environment",
       "description": "Natural environment exploration with foliage framing, depth of field and cinematic movement.",
       "layout": "half",
-      "video": "assets/projects/environment/forest/film.mp4",
       "images": [
         {
           "src": "assets/projects/environment/forest/render-01.jpg",

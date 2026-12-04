@@ -1,10 +1,11 @@
 # Project render folders
 
-Each leaf folder belongs to one independent project gallery and contains its own registered image slots. Most projects have four slots; Mocha Wood has five uploaded JPEG/PNG renders, Male Character 01 has five uploaded JPEGs and Female Character 01 has six JPEG slots. Known renders and videos have been moved here without altering their contents. Missing renders are real blank PNGs or JPEGs in slightly different dark navy shades so the 3D preview can already animate.
+Each leaf folder belongs to one independent project gallery and contains its own registered image slots. Most projects have four slots; Mocha Wood currently has seven image files registered, Male Character 01 has five uploaded JPEGs and Female Character 01 has six JPEG slots. Known renders and videos are referenced directly without changing their contents. Missing renders in other galleries are real blank PNGs or JPEGs in slightly different dark navy shades so the 3D preview can already animate.
 
 ```text
 assets/projects/
 ├── mocha-wood/
+├── gta-6/
 ├── environment/
 │   ├── forest/
 │   ├── rain-night/
@@ -25,7 +26,7 @@ assets/projects/
 4. Commit to `main`. Wait for **Actions → pages build and deployment** to complete successfully.
 5. Refresh your portfolio. That slot changes in both the homepage's animated project preview and the independent gallery. Keep uppercase/lowercase exactly the same.
 
-Replace one or all registered slots whenever you are ready. Leave the others blank until you have renders. Mocha Wood uses `render-01.jpeg`, `render-02.jpeg` and `render-03.png` through `render-05.png`, all uploaded renders. Other existing projects have a JPEG in slot 01 and blank PNGs in slots 02–04. Male Character 01 uses `render-01.jpg` through `render-05.jpg`; Female Character 01 uses `render-01.jpg` through `render-06.jpg`. Male Character 02 still has four blank PNG slots. Female Character 02 has been removed.
+Replace one or all registered slots whenever you are ready. Leave the others blank until you have renders. Mocha Wood's current gallery uses `render-01.jpeg`, `render-02.jpeg`, `render-03.png`, `render-05.png`, `0044.png`, `0067.png` and `0095.png`. Other existing projects have a JPEG in slot 01 and blank PNGs in slots 02–04. Male Character 01 uses `render-01.jpg` through `render-05.jpg`; Female Character 01 uses `render-01.jpg` through `render-06.jpg`. Male Character 02 still has four blank PNG slots. Female Character 02 has been removed.
 
 A folder containing a project film also has `film.mp4`, which can be replaced by another real MP4 of that filename. Character galleries have no fake film.
 
@@ -40,4 +41,4 @@ The free GitHub replacement workflow above is available now and does not need lo
 
 ## Homepage video gallery
 
-The homepage video section reads data/video-gallery.json. Add or update each film title, description, category and video path there. Related uploads are listed in order and continue in the same player automatically. The Mocha Wood film is also attached to its image gallery through the `video` field in `data/projects.json`.
+The homepage video section reads data/video-gallery.json. Each video upload gets its own card and player. The Mocha Wood film is also attached to its image gallery through the `video` field in `data/projects.json` and follows the images on that project's gallery page.

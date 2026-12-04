@@ -5,47 +5,54 @@
       "id": "abandoned-station",
       "title": "Abandoned Station",
       "category": "Environment",
-      "description": "A playable environment set in an abandoned station.",
+      "description": "Abandoned station environment video.",
       "parts": [
-        { "src": "assets/projects/ABANDONED%20STATION.mp4", "label": "Walkthrough" }
-      ]
-    },
-    {
-      "id": "dark-forest",
-      "title": "Dark Forest",
-      "category": "Environment",
-      "description": "A dark forest environment showcase.",
-      "poster": "assets/projects/environment/forest/render-01.jpg",
-      "parts": [
-        { "src": "assets/projects/DARK%20FOREST.mp4", "label": "Environment film" }
+        { "src": "assets/projects/ABANDONED%20STATION.mp4", "label": "Video" }
       ]
     },
     {
       "id": "gta-vi-environment",
       "title": "GTA VI Environment",
       "category": "Environment",
-      "description": "A two-part environment showcase. The second clip starts automatically when the first finishes.",
+      "description": "GTA VI environment video.",
       "parts": [
-        { "src": "assets/projects/GTA%20VI%20Environment-compressed.mp4", "label": "Part 1" },
-        { "src": "assets/projects/GTA6-compressed.mp4", "label": "Part 2" }
+        { "src": "assets/projects/GTA%20VI%20Environment-compressed.mp4", "label": "Video" }
+      ]
+    },
+    {
+      "id": "gta-6",
+      "title": "GTA 6",
+      "category": "Environment",
+      "description": "GTA 6 video.",
+      "parts": [
+        { "src": "assets/projects/GTA6-compressed.mp4", "label": "Video" }
+      ]
+    },
+    {
+      "id": "game-logic-preview",
+      "title": "Game Logic Preview",
+      "category": "Gameplay",
+      "description": "Game logic preview video.",
+      "poster": "assets/projects/gameplay/render-01.jpg",
+      "parts": [
+        { "src": "assets/projects/Game%20Logic%20Preview.mp4", "label": "Video" }
       ]
     },
     {
       "id": "target-hit-system",
       "title": "Target Hit System",
       "category": "Gameplay",
-      "description": "Gameplay logic preview and target-hit system footage, arranged to continue in one player.",
+      "description": "Target hit system video.",
       "poster": "assets/projects/gameplay/render-01.jpg",
       "parts": [
-        { "src": "assets/projects/Game%20Logic%20Preview.mp4", "label": "Logic preview" },
-        { "src": "assets/projects/TARGET%20HIT%20SYSTEM-compressed.mp4", "label": "Target hit system" }
+        { "src": "assets/projects/TARGET%20HIT%20SYSTEM-compressed.mp4", "label": "Video" }
       ]
     },
     {
       "id": "mocha-wood-film",
       "title": "Mocha Wood",
       "category": "Product Visualization",
-      "description": "The Mocha Wood product film, paired with the selected product renders.",
+      "description": "Mocha Wood product film. It also appears at the end of the Mocha Wood project gallery.",
       "poster": "assets/projects/mocha-wood/render-01.jpeg",
       "parts": [
         { "src": "assets/projects/mocha%20wood.mp4", "label": "Product film" }
@@ -55,9 +62,9 @@
       "id": "semi-realistic-anime-environment",
       "title": "Semi-Realistic Anime Environment",
       "category": "Environment",
-      "description": "A semi-realistic anime environment showcase.",
+      "description": "Semi-realistic anime environment video.",
       "parts": [
-        { "src": "assets/projects/semi%20realistic%20anime%20environment.mp4", "label": "Environment film" }
+        { "src": "assets/projects/semi%20realistic%20anime%20environment.mp4", "label": "Video" }
       ]
     }
   ]
