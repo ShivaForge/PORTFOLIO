@@ -7,6 +7,7 @@
   <title>Shiva Mishra — 3D Artist & 3D Generalist</title>
   <link rel="stylesheet" href="orbit-carousel.css?v=20261102-motion-controls-1">
   <link rel="stylesheet" href="portfolio-refinements.css?v=20261106-male-render-1">
+  <link rel="stylesheet" href="video-gallery.css?v=20261204-video-gallery-1">
   <style>
     :root{
       --bg:#08090b; --panel:#101216; --panel2:#15181d; --text:#f5f6f7; --muted:#9ca4ae;
@@ -133,7 +134,7 @@
       <a class="brand" href="#top">SHIVA MISHRA<span>.</span><small>3D ARTIST & GENERALIST</small></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu +</button>
       <div class="nav-links" id="navigation">
-        <a href="#work">Work</a><a href="#about">About</a><a href="#ai-creative">AI &amp; Creative Tech</a><a href="#process">Process</a><a href="#contact">Contact</a>
+        <a href="#work">Work</a><a href="#films">Films</a><a href="#about">About</a><a href="#ai-creative">AI &amp; Creative Tech</a><a href="#process">Process</a><a href="#contact">Contact</a>
         <a class="resume-link" href="shiva-mishra-resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
       </div>
     </div>
@@ -208,9 +209,19 @@
       </div>
     </section>
 
+    <section id="films" class="video-gallery">
+      <div class="wrap">
+        <div class="section-label"><span>02 / Watch the work</span><span>Environments · Gameplay · Product films</span></div>
+        <div class="section-head"><h2>Video Gallery</h2><p>Project films are grouped by subject. Where a project has multiple uploads, playback continues in the same player.</p></div>
+        <nav class="video-category-filters" id="videoCategoryFilters" aria-label="Filter project videos"></nav>
+        <p id="videoGalleryStatus" role="status" hidden></p>
+        <div class="video-grid" id="videoGallery" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section id="about">
       <div class="wrap about">
-        <div><div class="eyebrow">02 / Behind the work</div><h2>Artist first. Generalist by workflow.</h2></div>
+        <div><div class="eyebrow">03 / Behind the work</div><h2>Artist first. Generalist by workflow.</h2></div>
         <div class="about-copy">
           <p>I create 3D work where environment, lighting and presentation do most of the storytelling.</p>
           <p>My workflow spans modeling, texturing, lighting, rendering, animation and cinematic presentation. I’m currently pushing deeper into real-time production in Unreal Engine while continuing to build polished work in Blender.</p>
@@ -226,7 +237,7 @@
 
     <section id="ai-creative" class="ai-creative">
       <div class="wrap">
-        <div class="section-label"><span>03 / AI &amp; creative technology</span><span>Creative and technical workflows</span></div>
+        <div class="section-label"><span>04 / AI &amp; creative technology</span><span>Creative and technical workflows</span></div>
         <div class="section-head"><h2>AI &amp; Creative Technology</h2><p>AI tools support a range of creative, production and technical tasks alongside core 3D production.</p></div>
         <div class="ai-layout">
           <div class="ai-tools-panel">
@@ -251,7 +262,7 @@
 
     <section class="process" id="process">
       <div class="wrap">
-        <div class="section-label"><span>04 / The playground</span><span>Experiments & works in progress</span></div><div class="section-head"><h2>In Development</h2><p>A look behind the final frame. Exploring interaction, effects, and new possibilities in Unreal Engine.</p></div>
+        <div class="section-label"><span>05 / The playground</span><span>Experiments & works in progress</span></div><div class="section-head"><h2>In Development</h2><p>A look behind the final frame. Exploring interaction, effects, and new possibilities in Unreal Engine.</p></div>
         <div class="process-grid">
           <article class="process-card"><video preload="none" controls muted playsinline poster="assets/projects/gameplay/render-01.jpg"><source src="assets/projects/gameplay/film.mp4"></video><div class="process-body"><h3>Unreal Gameplay Prototype</h3><p>Real-time interaction and prototype testing inside Unreal Engine.</p></div></article>
           <article class="process-card"><video preload="none" controls muted playsinline poster="assets/projects/unreal-vfx/render-01.jpg"><source src="assets/projects/unreal-vfx/film.mp4"></video><div class="process-body"><h3>Real-Time FX / Environment Test</h3><p>Scene experimentation used to develop stronger real-time visual and technical workflows.</p></div></article>
@@ -261,7 +272,7 @@
 
     <section class="contact" id="contact">
       <div class="wrap contact-box">
-        <div><div class="eyebrow">05 / Start a conversation</div><h2>Let’s build something worth remembering.</h2></div>
+        <div><div class="eyebrow">06 / Start a conversation</div><h2>Let’s build something worth remembering.</h2></div>
         <div class="contact-right"><span>Open to 3D art, environment, cinematic and real-time opportunities.</span><a class="email" href="mailto:shmishra9084@gmail.com">shmishra9084@gmail.com</a><a class="btn" href="shiva-mishra-resume.pdf" target="_blank" rel="noopener">View Resume ↗</a></div>
       </div>
     </section>
@@ -358,5 +369,6 @@
     window.portfolioUI={animate,motionEnabled,setMotionPreference,syncMotion,revealObserver,videoObserver,ambientVideos,visibleVideos};
   </script>
   <script type="module" src="portfolio-gallery.js?v=20261102-motion-controls-1"></script>
+  <script type="module" src="video-gallery.js?v=20261204-video-gallery-1"></script>
 </body>
 </html>

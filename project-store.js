@@ -1,6 +1,6 @@
 export function safeMedia(value) {
   if (typeof value !== 'string') return false;
-  return /^assets\/[A-Za-z0-9_./-]+\.(?:jpe?g|png|webp|avif|mp4|webm)$/i.test(value) && !value.includes('..') || /^https:\/\/[^\s]+$/i.test(value);
+  return /^assets\/(?:[A-Za-z0-9_.-]|%20)+(?:\/(?:[A-Za-z0-9_.-]|%20)+)*\.(?:jpe?g|png|webp|avif|mp4|webm)$/i.test(value) && !value.includes('..') || /^https:\/\/[^\s]+$/i.test(value);
 }
 export function validateDocument(data) {
   if (data?.version !== 1 || !Array.isArray(data.projects) || data.projects.length > 100) throw Error('Invalid project collection.');

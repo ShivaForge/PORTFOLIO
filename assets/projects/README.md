@@ -36,3 +36,8 @@ A folder containing a project film also has `film.mp4`, which can be replaced by
 Do not put different characters in one project folder. `male-01`, `male-02` and `female-01` are separate galleries.
 
 The free GitHub replacement workflow above is available now and does not need login CMS setup. If you later connect and publish through Supabase, its saved project document takes priority over this fallback manifest; the referenced repository images still update when replaced at the same paths. Newly created local manifest projects will need to be added to the connected CMS too.
+
+
+## Homepage video gallery
+
+The homepage video section reads data/video-gallery.json. Add or update each film title, description, category and video path there. Related uploads are listed in order and continue in the same player automatically. The Mocha Wood film is also attached to its image gallery through the `video` field in `data/projects.json`.

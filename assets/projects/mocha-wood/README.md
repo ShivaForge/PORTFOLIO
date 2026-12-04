@@ -1,20 +1,20 @@
-# Mocha Wood — five uploaded renders
+# Mocha Wood — selected renders and product film
 
-This folder feeds only this project's gallery:
+This folder feeds the Mocha Wood project gallery:
 https://shmishra9084-netizen.github.io/PORTFOLIO/gallery.html?project=project-2
 
-## Replace the renders
+## Featured renders
 
-- `render-01.jpeg` — first render / cover
-- `render-02.jpeg` — second render
-- `render-03.png` — third render
-- `render-04.png` — fourth render
-- `render-05.png` — fifth render
+The homepage preview and gallery feature three selected images, in this order:
 
-All five uploaded images are registered in `data/projects.json`, in this order. The homepage preview and centered gallery both use these files.
+- `render-01.jpeg` — hero composition
+- `render-02.jpeg` — wide composition
+- `render-04.png` — clean composition
 
-In GitHub, open this folder, select **Add file → Upload files**, and upload your replacement using the **exact same filename and extension**. Commit to `main`; GitHub Pages will rebuild. Use real JPEG files for `.jpeg` and real PNG files for `.png`. Keep filenames lowercase. `.jpg` and `.jpeg` are different paths on the website.
+The other uploaded renders remain in this folder. To change which images appear, edit the Mocha Wood entry in `data/projects.json`.
 
-The old film was deleted, so this project currently shows images only. To add a film again, upload a real video and set its path in this project's `video` field in `data/projects.json`.
+## Product film
 
-To change captions, project titles, add/remove slots or add a video, update this project's entry in `data/projects.json`. Merely adding a sixth file does not add it to the gallery. Do not put another project's images in this folder.
+The gallery's film is `assets/projects/mocha wood.mp4`. It is also listed in `data/video-gallery.json`.
+
+To replace a render, upload a real JPEG or PNG with the exact filename and extension. To replace the film, upload an MP4 to `assets/projects/` using the exact filename. Commit to `main` and wait for the GitHub Pages deployment to finish.

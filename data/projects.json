@@ -7,12 +7,12 @@
       "category": "Product Visualization",
       "description": "Luxury product presentation combining material work, lighting, composition and motion.",
       "layout": "small",
-      "video": "",
+      "video": "assets/projects/mocha%20wood.mp4",
       "images": [
         {
           "src": "assets/projects/mocha-wood/render-01.jpeg",
           "alt": "Mocha Wood perfume — hero product render",
-          "label": "Beauty shot"
+          "label": "Hero composition"
         },
         {
           "src": "assets/projects/mocha-wood/render-02.jpeg",
@@ -20,19 +20,9 @@
           "label": "Wide composition"
         },
         {
-          "src": "assets/projects/mocha-wood/render-03.png",
-          "alt": "Mocha Wood perfume — alternate camera angle",
-          "label": "Alternate angle"
-        },
-        {
           "src": "assets/projects/mocha-wood/render-04.png",
-          "alt": "Mocha Wood — render slot 04",
-          "label": "Render 04"
-        },
-        {
-          "src": "assets/projects/mocha-wood/render-05.png",
-          "alt": "Mocha Wood — render 05",
-          "label": "Render 05"
+          "alt": "Mocha Wood perfume — clean product composition",
+          "label": "Clean composition"
         }
       ]
     },
