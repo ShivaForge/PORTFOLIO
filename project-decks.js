@@ -1,20 +1,20 @@
-import {OrbitCarousel} from './orbit-carousel.js?v=20261102-motion-controls-1';
+import {OrbitCarousel} from './orbit-carousel.js?v=20261205-gallery-video-1';
 const make=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text)el.textContent=text;return el;};
 export class ProjectDecks {
-  constructor(root,{motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,onOpen=()=>{},onEnableMotion=null,prefix='workOrbit',singleProject=false}={}){
-    this.root=root;this.singleProject=singleProject;this.motion=motion;this.onOpen=onOpen;this.onEnableMotion=onEnableMotion;this.prefix=prefix;this.projects=[];this.category=null;this.project=null;this.wantsPlay=false;this.visible=false;this.focused=false;this.lastInteraction=0;this.grid=false;this.filterRevision=0;
+  constructor(root,{motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches,onOpen=()=>{},onEnableMotion=null,prefix='workOrbit',singleProject=false,includeVideos=false}={}){
+    this.root=root;this.singleProject=singleProject;this.includeVideos=includeVideos;this.motion=motion;this.onOpen=onOpen;this.onEnableMotion=onEnableMotion;this.prefix=prefix;this.projects=[];this.category=null;this.project=null;this.wantsPlay=false;this.visible=false;this.focused=false;this.lastInteraction=0;this.grid=false;this.filterRevision=0;
     root.classList.add('project-decks');if(singleProject)root.classList.add('is-single-gallery');
     root.innerHTML=`<div class="deck-filters"><p class="deck-filter-label">Browse categories</p><div class="deck-tabs" data-categories role="tablist" aria-label="Project categories"></div><p class="deck-filter-label">Choose a project deck</p><div class="deck-tabs deck-project-tabs" data-projects role="tablist" aria-label="Project decks"></div></div><div data-panel role="tabpanel" tabindex="0"><div data-stage aria-label="Project render cover flow"></div><div class="orbit-caption"><div class="deck-render-label" data-label></div><span class="tag" data-category></span><h3 data-title></h3><p data-description></p></div><dl class="deck-meta" data-meta></dl><div class="orbit-navigation"><button type="button" data-prev aria-label="Previous project render">←</button><span class="orbit-count" data-count></span><button type="button" data-next aria-label="Next project render">→</button><button type="button" data-play>Auto-rotate</button><button type="button" data-open>Open project ↗</button></div><p class="orbit-hint">Scroll, drag or swipe · Arrow keys to browse</p></div>`;
     if(singleProject)root.querySelector('.deck-filters').hidden=true;
     this.elements=Object.fromEntries(['categories','projects','panel','stage','label','category','title','description','meta','prev','count','next','play','open'].map(key=>[key,root.querySelector(`[data-${key}]`)]));
     for(const key of ['stage','category','title','description','prev','count','next','play','open'])this.elements[key].id=prefix+key[0].toUpperCase()+key.slice(1);
     this.elements.panel.id=prefix+'Panel';
-    this.carousel=new OrbitCarousel(this.elements.stage,{motion,onChange:i=>this.updateDetails(i),onActivate:(i,card)=>{const item=this.carousel.items[i];if(item)this.onOpen(item.project,card,item.imageIndex)},onInteract:()=>this.interacted()});
+    this.carousel=new OrbitCarousel(this.elements.stage,{motion,onChange:i=>this.updateDetails(i),onActivate:(i,card)=>{const item=this.carousel.items[i];if(item&&item.kind!=='video')this.onOpen(item.project,card,item.imageIndex)},onInteract:()=>this.interacted()});
     this.elements.prev.addEventListener('click',()=>{this.interacted();this.carousel.step(-1)});this.elements.next.addEventListener('click',()=>{this.interacted();this.carousel.step(1)});
     this.elements.play.addEventListener('click',()=>{const shouldPlay=!this.wantsPlay;if(shouldPlay&&!this.motion())this.onEnableMotion?.();this.wantsPlay=shouldPlay;this.sync()});
-    this.elements.open.addEventListener('click',()=>{const item=this.carousel.items[this.carousel.index];if(item)this.onOpen(item.project,this.elements.open,item.imageIndex)});
+    this.elements.open.addEventListener('click',()=>{const item=this.carousel.items[this.carousel.index];if(item&&item.kind!=='video')this.onOpen(item.project,this.elements.open,item.imageIndex)});
     this.elements.stage.addEventListener('focusin',()=>{this.focused=this.elements.stage.matches(':focus-visible')||Boolean(this.elements.stage.querySelector(':focus-visible'));this.sync()});this.elements.stage.addEventListener('focusout',event=>{this.focused=this.elements.stage.contains(event.relatedTarget)&&Boolean(event.relatedTarget?.matches(':focus-visible'));this.sync()});
-    this.keydown=event=>{if((event.key==='ArrowRight'||event.key==='ArrowLeft')&&this.elements.panel.contains(event.target)){event.preventDefault();this.interacted();this.carousel.step(event.key==='ArrowRight'?1:-1)}};this.root.addEventListener('keydown',this.keydown);
+    this.keydown=event=>{if(!event.target?.closest?.('video')&&(event.key==='ArrowRight'||event.key==='ArrowLeft')&&this.elements.panel.contains(event.target)){event.preventDefault();this.interacted();this.carousel.step(event.key==='ArrowRight'?1:-1)}};this.root.addEventListener('keydown',this.keydown);
     this.observer=new IntersectionObserver(entries=>{this.visible=entries[0].isIntersecting;this.sync()},{threshold:.1});this.observer.observe(root);
     this.visibilityChange=()=>this.sync();document.addEventListener('visibilitychange',this.visibilityChange);
   }
@@ -43,7 +43,7 @@ export class ProjectDecks {
   async switchDeck(animated=true){
     const version=++this.filterRevision;clearTimeout(this.timer);this.wantsPlay=animated?false:this.wantsPlay;
     const projects=this.filteredProjects().filter(p=>p.id===this.project);
-    const items=projects.flatMap(project=>project.images.map((image,imageIndex)=>({...image,title:image.label?`${project.title} — ${image.label}`:`${project.title} · ${imageIndex+1}`,project,imageIndex})));
+    const items=projects.flatMap(project=>{const images=project.images.map((image,imageIndex)=>({...image,title:image.label?`${project.title} — ${image.label}`:`${project.title} · ${imageIndex+1}`,project,imageIndex}));if(!this.includeVideos)return images;const videos=Array.isArray(project.videos)&&project.videos.length?project.videos:project.video?[{src:project.video,title:project.title}]:[];return [...images,...videos.map((video,videoIndex)=>({kind:'video',src:video.src,poster:project.images[0]?.src,alt:video.title||`${project.title} video`,label:video.title||`Project film ${videoIndex+1}`,title:`${project.title} — ${video.title||`Film ${videoIndex+1}`}`,project,videoIndex}))]});
     this.elements.open.disabled=true;
     if(!items.length){this.elements.title.textContent='No renders yet';this.elements.description.textContent='Add images to a project to start this deck.';this.elements.label.textContent=this.elements.category.textContent='';this.elements.meta.replaceChildren();this.elements.count.textContent='0 / 0'}
     if(animated)await this.carousel.replaceItems(items);else this.carousel.setItems(items);
@@ -59,6 +59,7 @@ export class ProjectDecks {
     this.elements.title.textContent=project.title;this.elements.category.textContent=project.category;this.elements.description.textContent=project.description;
     this.elements.count.textContent=`${index+1} / ${this.carousel.items.length}`;
     this.elements.meta.replaceChildren();
+    this.elements.open.disabled=item.kind==='video';if(item.kind==='video')this.elements.open.textContent='Project film';else if(!this.elements.open.textContent||this.elements.open.textContent==='Project film')this.elements.open.textContent=this.singleProject?'View full image ↗':'Open project ↗';
     for(const [label,value] of [['Software',project.software],['Asset breakdown',project.breakdown],['Lighting / render',project.renderInfo]]){const group=make('div');group.append(make('dt','',label),make('dd','',value||'Not specified'));this.elements.meta.append(group)}
     this.elements.title.getAnimations().forEach(animation=>animation.cancel());
     if(this.motion())this.elements.title.animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'cubic-bezier(.25,1,.5,1)'});
@@ -68,7 +69,7 @@ export class ProjectDecks {
   sync(){
     clearTimeout(this.timer);this.timer=null;this.elements.play.textContent=this.wantsPlay?'Pause rotation':'Auto-rotate';
     const overlay=document.querySelector('dialog[open],.modal.open');
-    if(this.disposed||!this.wantsPlay||!this.visible||this.focused||this.grid||document.hidden||(overlay&&!overlay.contains(this.root))||this.carousel.pointer||this.carousel.transitioning||this.carousel.items.length<2)return;
+    if(this.disposed||!this.wantsPlay||!this.visible||this.focused||this.grid||document.hidden||(overlay&&!overlay.contains(this.root))||this.carousel.pointer||this.carousel.transitioning||this.carousel.items.length<2||this.carousel.items[this.carousel.index]?.kind==='video')return;
     const delay=Math.max(2400,3000-(performance.now()-this.lastInteraction));
     this.timer=setTimeout(()=>{this.carousel.step(1);this.sync()},delay);
   }

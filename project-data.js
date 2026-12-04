@@ -1,5 +1,5 @@
 import {CMSClient,configured} from './cms-client.js';
-import {validateDocument} from './project-store.js';
+import {validateDocument} from './project-store.js?v=20261205-gallery-video-1';
 export async function loadProjects(){
   if(configured){try{const data=await new CMSClient().read();if(data)return data}catch{console.warn('CMS unavailable; showing repository projects.')}}
   const response=await fetch('data/projects.json',{cache:'no-store'});

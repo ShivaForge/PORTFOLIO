@@ -31,7 +31,7 @@ export class OrbitCarousel {
       this.lastWheel=now;this.wheelDelta=(this.wheelDelta||0)+delta*(event.deltaMode===1?16:event.deltaMode===2?this.root.clientHeight:1);
       if(Math.abs(this.wheelDelta)>=35&&now-(this.wheelStepAt||-1000)>420){this.step(Math.sign(this.wheelDelta));this.wheelStepAt=now;this.wheelDelta=0}
     };
-    this.keydown=event=>{if(!this.interactive)return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();event.stopPropagation();this.onInteract();this.step(event.key==='ArrowRight'?1:-1);this.cards[this.normalizedSlot()]?.focus({preventScroll:true})}};
+    this.keydown=event=>{if(!this.interactive||event.target?.closest?.('video'))return;if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();event.stopPropagation();this.onInteract();this.step(event.key==='ArrowRight'?1:-1);this.cards[this.normalizedSlot()]?.focus({preventScroll:true})}};
     root.addEventListener('wheel',this.wheel,{passive:false});root.addEventListener('keydown',this.keydown);
     this.setItems(items);
   }
@@ -39,10 +39,10 @@ export class OrbitCarousel {
     this.items=items;this.slot=0;this.index=0;this.ring.replaceChildren();this.cancelAnimations();
     const slots=items.length===2?4:items.length;
     this.cards=Array.from({length:slots},(_,slot)=>{
-      const item=items[slot%items.length],card=document.createElement(this.interactive?'button':'div');if(this.interactive)card.type='button';card.className='orbit-slide';card.dataset.itemIndex=slot%items.length;
-      const image=document.createElement('img');image.src=item.src;image.alt=item.alt||item.title||'';image.draggable=false;image.loading=this.interactive||slot===0?'eager':'lazy';image.decoding='async';image.addEventListener('load',()=>this.sizeCards());
+      const item=items[slot%items.length],isVideo=item.kind==='video',card=document.createElement(this.interactive&&!isVideo?'button':'div');if(card.tagName==='BUTTON')card.type='button';card.className='orbit-slide';if(isVideo)card.classList.add('orbit-video-slide');card.dataset.itemIndex=slot%items.length;
+      const image=document.createElement(isVideo?'video':'img');image.src=item.src;if(isVideo){image.controls=true;image.playsInline=true;image.preload='metadata';if(item.poster)image.poster=item.poster;image.setAttribute('aria-label',item.alt||item.title||'Project video');image.addEventListener('loadedmetadata',()=>this.sizeCards());image.addEventListener('play',()=>this.onInteract())}else{image.alt=item.alt||item.title||'';image.draggable=false;image.loading=this.interactive||slot===0?'eager':'lazy';image.decoding='async';image.addEventListener('load',()=>this.sizeCards())}
       const caption=document.createElement('span');caption.className='orbit-slide-caption';caption.textContent=item.title||`Image ${slot%items.length+1}`;
-      card.append(image,caption);card.addEventListener('click',()=>{if(!this.interactive||this.suppressClick||this.transitioning)return;this.onInteract();if(slot===this.normalizedSlot())this.onActivate(this.index,card);else this.selectSlot(slot)});
+      card.append(image,caption);if(!isVideo&&this.interactive)card.addEventListener('click',()=>{if(this.suppressClick||this.transitioning)return;this.onInteract();if(slot===this.normalizedSlot())this.onActivate(this.index,card);else this.selectSlot(slot)});
       this.ring.append(card);return card;
     });this.layout(false);this.onChange(this.index);
   }
@@ -53,7 +53,7 @@ export class OrbitCarousel {
   sizeCards(){
     if(!this.cards)return;
     const width=this.root.clientWidth,height=this.root.clientHeight;
-    this.cards.forEach(card=>{const image=card.querySelector('img'),ratio=image.naturalWidth&&image.naturalHeight?image.naturalWidth/image.naturalHeight:1.6;const cardWidth=Math.min(width*(width<600?.65:.56),720,height*.80*ratio/1.08);card.style.width=cardWidth+'px';card.style.height=cardWidth/ratio+'px'});
+    this.cards.forEach(card=>{const media=card.querySelector('img,video'),mediaWidth=media instanceof HTMLVideoElement?media.videoWidth:media?.naturalWidth,mediaHeight=media instanceof HTMLVideoElement?media.videoHeight:media?.naturalHeight,ratio=mediaWidth&&mediaHeight?mediaWidth/mediaHeight:1.6;const cardWidth=Math.min(width*(width<600?.65:.56),720,height*.80*ratio/1.08);card.style.width=cardWidth+'px';card.style.height=cardWidth/ratio+'px'});
   }
   position(distance){
     const abs=Math.abs(distance),direction=Math.sign(distance),fraction=Math.min(abs,1),x=this.root.clientWidth*(abs<=1?abs*.27:.27+(abs-1)*.43)*direction;
@@ -68,9 +68,10 @@ export class OrbitCarousel {
     this.cards.forEach((card,slot)=>{
       const distance=this.distance(slot),abs=Math.abs(distance),old=this.distance(slot,previousSlot),transform=this.position(distance),opacity=abs===0?1:abs===1?.7:0;
       const visible=abs<=1,active=distance===0;
-      if(visible)card.querySelector('img').loading='eager';
+      const media=card.querySelector('img,video');if(visible&&media instanceof HTMLImageElement)media.loading='eager';
+      if(!active&&media instanceof HTMLVideoElement)media.pause();
       card.style.transform=transform;card.style.opacity=opacity;card.style.filter=this.depthFilter(distance);card.style.zIndex=active?'30':'10';card.style.pointerEvents=visible?'auto':'none';
-      card.tabIndex=active&&this.interactive?0:-1;card.setAttribute('aria-current',String(active));card.setAttribute('aria-label',(active?'Open ':'Show ')+(this.items[slot%this.items.length].title||`image ${slot%this.items.length+1}`));card.setAttribute('aria-hidden',String(!visible));card.dataset.position=active?'front':distance===-1?'left':distance===1?'right':'standby';
+      const item=this.items[slot%this.items.length];card.tabIndex=active&&this.interactive?0:-1;card.setAttribute('aria-current',String(active));card.setAttribute('aria-label',item.kind==='video'?(active?'Project video ':'Upcoming video ')+item.title:(active?'Open ':'Show ')+(item.title||`image ${slot%this.items.length+1}`));card.setAttribute('aria-hidden',String(!visible));card.dataset.position=active?'front':distance===-1?'left':distance===1?'right':'standby';
       if(animated&&this.motion()&&card.animate){
         const frames=Math.abs(old-distance)>this.cards.length/2?[previous[slot],{transform:'translate(-50%,-50%) translateZ(-240px) scale(.72)',opacity:0,filter:this.depthFilter(2)},{transform,opacity,filter:this.depthFilter(distance)}]:[previous[slot],{transform,opacity,filter:this.depthFilter(distance)}];
         this.animations.push(card.animate(frames,{duration:900,easing:'cubic-bezier(.2,1.12,.3,1)'}));

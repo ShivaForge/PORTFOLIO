@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Shiva Mishra — 3D Artist & 3D Generalist. Environments, cinematics, product visualization and real-time 3D." />
   <title>Shiva Mishra — 3D Artist & 3D Generalist</title>
-  <link rel="stylesheet" href="orbit-carousel.css?v=20261102-motion-controls-1">
-  <link rel="stylesheet" href="portfolio-refinements.css?v=20261106-male-render-1">
+  <link rel="stylesheet" href="orbit-carousel.css?v=20261205-gallery-video-1">
+  <link rel="stylesheet" href="portfolio-refinements.css?v=20261205-gallery-video-1">
   <link rel="stylesheet" href="video-gallery.css?v=20261204-video-gallery-1">
   <style>
     :root{
@@ -169,7 +169,13 @@
         <div class="section-head"><h2>Project Galleries</h2><p>Every project has its own gallery. Choose a project to explore its images, details and film.</p></div>
         <nav class="project-category-filters" id="workCategoryFilters" aria-label="Filter project galleries" hidden></nav>
         <div class="grid">
-          <a class="project small" href="gallery.html?project=project-2">
+          <a class="project large featured-project" href="gta-6/">
+            <div class="project-card-bar"><span class="gallery-badge">Featured · 6 images · 2 films</span><span class="project-watch">View gallery +</span></div>
+            <div class="media"><img loading="lazy" decoding="async" src="assets/projects/gta-6/GTA6%20RENDER%20%282%29.png" alt="GTA 6 environment render — wide overview"></div>
+            <div class="project-copy"><span class="tag">Environment</span><h3>GTA 6 Environment</h3><p>Environment renders uploaded for this project.</p></div>
+          </a>
+          <a class="project small featured-project" href="mocha-wood/">
+            <div class="project-card-bar"><span class="gallery-badge">Featured · 7 images · film</span><span class="project-watch">View gallery +</span></div>
             <div class="media"><img loading="lazy" decoding="async" src="assets/projects/mocha-wood/render-01.jpeg" alt="Mocha Wood perfume — hero product render"></div>
             <div class="project-copy"><span class="tag">Product Visualization</span><h3>Mocha Wood</h3><p>Luxury product presentation combining material work, lighting, composition and motion.</p></div>
           </a>
@@ -285,7 +291,7 @@
       <header class="dialog-header"><div><span id="overlayCategory" class="eyebrow"></span><h2 id="modalTitle"></h2></div><div class="dialog-actions"><button id="overlayMotionToggle" type="button" aria-pressed="false">Enable animation</button><button id="overlayFilmToggle" type="button" hidden>Watch film</button><button id="closeModal" type="button" aria-label="Close project gallery">Close ✕</button></div></header>
       <p id="overlayMotionNotice" class="motion-notice" role="status" hidden>Smooth animation is off for this browser. Choose “Enable animation” or “Auto-rotate” to turn it on.</p>
       <div id="overlayDeck"></div>
-      <div id="overlayFilm" class="overlay-film" hidden><video id="modalVideo" controls playsinline preload="none"></video></div>
+      <div id="overlayFilm" class="overlay-film" hidden><nav id="overlayFilmList" class="overlay-film-list" aria-label="Project videos"></nav><video id="modalVideo" controls playsinline preload="none"></video></div>
       <p class="dialog-hint">Drag or swipe to explore · Arrow keys to move · Esc to close</p>
     </div>
   </dialog>
@@ -368,7 +374,7 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){closeMenu();menuButton.focus()}});
     window.portfolioUI={animate,motionEnabled,setMotionPreference,syncMotion,revealObserver,videoObserver,ambientVideos,visibleVideos};
   </script>
-  <script type="module" src="portfolio-gallery.js?v=20261102-motion-controls-1"></script>
+  <script type="module" src="portfolio-gallery.js?v=20261205-gallery-video-1"></script>
   <script type="module" src="video-gallery.js?v=20261204-video-gallery-1"></script>
 </body>
 </html>

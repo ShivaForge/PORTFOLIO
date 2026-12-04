@@ -2,6 +2,26 @@
   "version": 1,
   "projects": [
     {
+      "id": "gta-6",
+      "title": "GTA 6 Environment",
+      "category": "Environment",
+      "description": "GTA 6 environment renders uploaded for this project.",
+      "layout": "large",
+      "video": "assets/projects/GTA6-compressed.mp4",
+      "videos": [
+        { "src": "assets/projects/GTA6-compressed.mp4", "title": "GTA 6" },
+        { "src": "assets/projects/GTA%20VI%20Environment-compressed.mp4", "title": "GTA VI Environment" }
+      ],
+      "images": [
+        { "src": "assets/projects/gta-6/GTA6%20RENDER%20%282%29.png", "alt": "GTA 6 environment render 02", "label": "Environment overview" },
+        { "src": "assets/projects/gta-6/GTA6%20RENDER%20%284%29.png", "alt": "GTA 6 environment render 04", "label": "Render 04" },
+        { "src": "assets/projects/gta-6/GTA6%20RENDER%20%283%29.png", "alt": "GTA 6 environment render 03", "label": "Render 03" },
+        { "src": "assets/projects/gta-6/GTA6%20RENDER%20%281%29.png", "alt": "GTA 6 environment render 01", "label": "Render 01" },
+        { "src": "assets/projects/gta-6/GTA6%20RENDER%20%286%29.png", "alt": "GTA 6 environment render 06", "label": "Render 06" },
+        { "src": "assets/projects/gta-6/GTA6%20RENDER%20%285%29.png", "alt": "GTA 6 environment render 05", "label": "Render 05" }
+      ]
+    },
+    {
       "id": "project-2",
       "title": "Mocha Wood",
       "category": "Product Visualization",

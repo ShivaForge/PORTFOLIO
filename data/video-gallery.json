@@ -66,6 +66,46 @@
       "parts": [
         { "src": "assets/projects/semi%20realistic%20anime%20environment.mp4", "label": "Video" }
       ]
+    },
+    {
+      "id": "alcatraz-escape-film",
+      "title": "The Alcatraz Escape",
+      "category": "Cinematic",
+      "description": "Project film for The Alcatraz Escape.",
+      "poster": "assets/projects/environment/alcatraz/render-01.jpg",
+      "parts": [
+        { "src": "assets/projects/environment/alcatraz/film.mp4", "label": "Project film" }
+      ]
+    },
+    {
+      "id": "rain-night-study-film",
+      "title": "Rain & Night Study",
+      "category": "Environment",
+      "description": "Project film for Rain & Night Study.",
+      "poster": "assets/projects/environment/rain-night/render-01.jpg",
+      "parts": [
+        { "src": "assets/projects/DARK%20FOREST.mp4", "label": "Project film" }
+      ]
+    },
+    {
+      "id": "unreal-gameplay-film",
+      "title": "Unreal Gameplay Prototype",
+      "category": "Gameplay",
+      "description": "Project film for the Unreal Gameplay Prototype.",
+      "poster": "assets/projects/gameplay/render-01.jpg",
+      "parts": [
+        { "src": "assets/projects/gameplay/film.mp4", "label": "Project film" }
+      ]
+    },
+    {
+      "id": "unreal-vfx-film",
+      "title": "Unreal VFX",
+      "category": "Real-Time / Unreal",
+      "description": "Project film for the Unreal VFX project.",
+      "poster": "assets/projects/unreal-vfx/render-01.jpg",
+      "parts": [
+        { "src": "assets/projects/unreal-vfx/film.mp4", "label": "Project film" }
+      ]
     }
   ]
 }

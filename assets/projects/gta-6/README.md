@@ -1,7 +1,16 @@
 # GTA 6 environment gallery
 
-This folder is prepared for the GTA 6 environment renders.
+The GTA 6 project gallery is available at:
 
-No GTA 6 still-image renders are present in the current `main` branch yet. The repository currently has two GTA video uploads in `assets/projects/`, and each is listed separately in `data/video-gallery.json`.
+https://shmishra9084-netizen.github.io/PORTFOLIO/gta-6/
 
-Upload the original render images to this folder. After they are present, add them to a `GTA 6` project entry in `data/projects.json` so the project gallery can display the real files without placeholder or broken thumbnails.
+All six uploaded PNG renders are registered in `data/projects.json` and displayed in this order:
+
+- `GTA6 RENDER (2).png` — environment overview and gallery cover
+- `GTA6 RENDER (4).png`
+- `GTA6 RENDER (3).png`
+- `GTA6 RENDER (1).png`
+- `GTA6 RENDER (6).png`
+- `GTA6 RENDER (5).png`
+
+The GTA 6 project films appear after the images. Replace a render by uploading a PNG with the same name; the original files are used directly without resizing or recompression.

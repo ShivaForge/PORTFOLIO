@@ -11,6 +11,8 @@ html{scrollbar-gutter:stable}
 #work .project-card-bar .gallery-badge,#work .project-card-bar .project-watch{position:static;inset:auto;border:0;border-radius:0;background:transparent;padding:0;backdrop-filter:none;color:var(--muted);transform:none;pointer-events:none}
 #work .project-card-bar .project-watch{color:var(--accent)}
 #work .project:hover{border-color:#d4e6a535}
+#work .project.featured-project{border-color:#d4e6a54a;background:linear-gradient(155deg,#d4e6a508,transparent 55%)}
+#work .project.featured-project .gallery-badge{color:var(--accent)!important;letter-spacing:.08em;text-transform:uppercase}
 #work .project .project-orbit-preview.orbit-stage{height:100%;background:none}
 #work .project .orbit-slide{border:0!important;background:transparent;box-shadow:0 16px 26px #0005;border-radius:5px;max-width:none}
 #work .project .orbit-slide>img{object-fit:fill;transform:none!important}
@@ -44,7 +46,7 @@ html[data-motion="off"] dialog.project-dialog::backdrop{animation:none}
 #overlayDeck .orbit-slide>img{object-fit:fill}
 #overlayDeck .orbit-slide-caption{display:none}
 .dialog-hint{text-align:center;font-size:.65rem;color:var(--muted);margin:8px 24px 22px}
-.overlay-film{padding:24px 30px}.overlay-film video{width:100%;display:block;max-height:65svh;border-radius:7px;background:transparent}
+.overlay-film{padding:24px 30px}.overlay-film video{width:100%;display:block;max-height:65svh;border-radius:7px;background:transparent}.overlay-film-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.overlay-film-list[hidden]{display:none}.overlay-film-list button{border:1px solid #ffffff30;border-radius:30px;background:#ffffff08;color:var(--text);padding:8px 13px;font:inherit;font-size:.72rem;cursor:pointer}.overlay-film-list button[aria-pressed="true"]{background:var(--accent);color:#15200f;border-color:var(--accent)}
 .project-dialog.is-focused #overlayDeck .deck-meta{display:none}.project-dialog.is-focused #overlayDeck .orbit-stage{height:65svh}
 @media(max-width:900px){#work .grid{grid-template-columns:1fr 1fr;gap:24px}#work .project .media.project-preview-media{height:240px}.project-card-bar{padding:18px 20px 0}#work .project .project-copy{padding:10px 20px 24px}}
 @media(max-width:640px){#work .grid{grid-template-columns:1fr;gap:24px}#work .project .media.project-preview-media{height:260px}dialog.project-dialog{width:calc(100vw - 20px);max-height:94svh;border-radius:12px}.dialog-shell{max-height:94svh;border-radius:12px}.dialog-header{padding:18px 16px 0;align-items:start;gap:12px}.dialog-actions{gap:7px;flex-wrap:wrap;justify-content:end;max-width:170px}.dialog-actions button{padding:9px 11px;font-size:.68rem}#overlayDeck .orbit-stage{height:310px}#overlayDeck .deck-meta{grid-template-columns:1fr;padding:14px 20px 0;gap:12px}#overlayDeck .orbit-navigation{padding:0 12px;gap:7px}#overlayDeck .orbit-navigation button{font-size:.7rem}.dialog-hint{margin:14px 16px 20px;font-size:.58rem}.overlay-film{padding:18px 14px}.project-dialog.is-focused #overlayDeck .orbit-stage{height:56svh}}
